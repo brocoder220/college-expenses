@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Expense Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <header>
+    <h1>🎓 Student Expense Tracker</h1>
+    <p class="subtitle">Track where your money goes — simply and clearly.</p>
+  </header>
+
+  <!-- ── Flash messages ───────────────────────────────────────── -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrapper">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main>
+
+    <!-- ── Add Expense Form ──────────────────────────────────── -->
+    <section class="card">
+      <h2>➕ Add New Expense</h2>
+      <form action="/add" method="POST" class="add-form">
+        <div class="form-row">
+          <label for="amount">Amount ($)</label>
+          <input id="amount" name="amount" type="number" step="0.01" min="0.01"
+                 placeholder="e.g. 12.50" required />
+        </div>
+        <div class="form-row">
+          <label for="category">Category</label>
+          <input id="category" name="category" type="text"
+                 placeholder="e.g. Food" required list="cat-list" />
+          <datalist id="cat-list">
+            {% for cat in categories %}
+              <option value="{{ cat }}">
+            {% endfor %}
+          </datalist>
+        </div>
+        <!-- Quick-pick category chips -->
+        <div class="chip-row">
+          {% for cat in categories %}
+            <button type="button" class="chip"
+                    onclick="document.getElementById('category').value='{{ cat }}'">
+              {{ cat }}
+            </button>
+          {% endfor %}
+        </div>
+        <div class="form-row">
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date" required />
+        </div>
+        <div class="form-row">
+          <label for="note">Note <span class="muted">(optional)</span></label>
+          <input id="note" name="note" type="text" placeholder="e.g. Lunch with friends" />
+        </div>
+        <button type="submit" class="btn btn-primary">Add Expense</button>
+      </form>
+    </section>
+
+    <!-- ── Filter Bar ────────────────────────────────────────── -->
+    <section class="card">
+      <h2>🔍 Filter Expenses</h2>
+      <form action="/" method="GET" class="filter-form">
+        <div class="form-row">
+          <label for="f-month">Month</label>
+          <select id="f-month" name="month">
+            <option value="">— Any —</option>
+            {% set month_names = ["January","February","March","April","May","June",
+                                   "July","August","September","October","November","December"] %}
+            {% for i in range(1, 13) %}
+              <option value="{{ i }}"
+                {% if filter_month == i|string %}selected{% endif %}>
+                {{ month_names[i-1] }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="f-year">Year</label>
+          <input id="f-year" name="year" type="number" min="2000" max="2099"
+                 placeholder="e.g. 2026" value="{{ filter_year }}" />
+        </div>
+        <div class="form-row">
+          <label for="f-category">Category</label>
+          <input id="f-category" name="category" type="text"
+                 placeholder="e.g. Food" value="{{ filter_category }}" list="cat-list" />
+        </div>
+        <div class="filter-actions">
+          <button type="submit" class="btn btn-secondary">Apply Filter</button>
+          <a href="/" class="btn btn-ghost">Clear</a>
+        </div>
+      </form>
+    </section>
+
+    <!-- ── Monthly Total Banner ──────────────────────────────── -->
+    {% if monthly_total is not none %}
+      <div class="total-banner">
+        💰 Total for
+        {% set month_names = ["January","February","March","April","May","June",
+                               "July","August","September","October","November","December"] %}
+        <strong>{{ month_names[filter_month|int - 1] }} {{ filter_year }}</strong>
+        {% if filter_category %} · <em>{{ filter_category }}</em>{% endif %}
+        :&nbsp;<span class="total-amount">${{ "%.2f"|format(monthly_total) }}</span>
+      </div>
+    {% endif %}
+
+    <!-- ── Expenses Table ────────────────────────────────────── -->
+    <section class="card">
+      <h2>📋 Expenses
+        <span class="count-badge">{{ expenses|length }}</span>
+      </h2>
+
+      {% if expenses %}
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Note</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for e in expenses %}
+              {# e = (id, amount, category, date, note) #}
+              <tr>
+                <td>{{ e[3] }}</td>
+                <td><span class="cat-tag">{{ e[2] }}</span></td>
+                <td class="amount-cell">${{ "%.2f"|format(e[1]) }}</td>
+                <td class="note-cell">{{ e[4] or "—" }}</td>
+                <td>
+                  <form method="POST" action="/delete/{{ e[0] }}"
+                        onsubmit="return confirm('Delete this expense?')">
+                    <!-- Pass current filters so the page returns to the same view -->
+                    <input type="hidden" name="month"    value="{{ filter_month }}">
+                    <input type="hidden" name="year"     value="{{ filter_year }}">
+                    <input type="hidden" name="category" value="{{ filter_category }}">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="empty-msg">No expenses found. Add one above!</p>
+      {% endif %}
+    </section>
+
+    <!-- ── Category Totals ───────────────────────────────────── -->
+    {% if category_totals %}
+    <section class="card">
+      <h2>📊 Spending by Category <span class="muted">(all time)</span></h2>
+      <div class="cat-totals">
+        {% set grand_total = category_totals | sum(attribute=1) %}
+        {% for cat, total in category_totals %}
+          {% set pct = (total / grand_total * 100) | round(1) %}
+          <div class="cat-row">
+            <span class="cat-name">{{ cat }}</span>
+            <div class="bar-wrap">
+              <div class="bar" style="width: {{ pct }}%"></div>
+            </div>
+            <span class="cat-amount">${{ "%.2f"|format(total) }}</span>
+            <span class="cat-pct muted">{{ pct }}%</span>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+  </main>
+
+  <footer>
+    <p>Running locally on <strong>http://127.0.0.1:5000</strong> · No data leaves your machine.</p>
+  </footer>
+
+</body>
+</html>

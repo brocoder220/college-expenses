@@ -1,0 +1,321 @@
+/* ── Reset & Base ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #f0f4ff;
+  --surface:   #ffffff;
+  --border:    #d1d9f0;
+  --text:      #1e2340;
+  --muted:     #6b7280;
+  --primary:   #4f6ef7;
+  --primary-h: #3a57e8;
+  --success:   #22c55e;
+  --danger:    #ef4444;
+  --danger-h:  #dc2626;
+  --info:      #3b82f6;
+  --warn-bg:   #fff7ed;
+  --warn-bdr:  #fdba74;
+  --accent1:   #a78bfa;  /* purple chip */
+  --accent2:   #34d399;  /* teal chip   */
+  --radius:    10px;
+  --shadow:    0 2px 8px rgba(79, 110, 247, 0.08);
+}
+
+body {
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Layout ────────────────────────────────────────────────── */
+header, main, footer {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+header {
+  padding-top: 2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+
+header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.2rem;
+}
+
+footer {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  padding-bottom: 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+/* ── Cards ─────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1.4rem;
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ── Flash Messages ─────────────────────────────────────────── */
+.flash-wrapper { max-width: 820px; margin: 0 auto 1rem; padding: 0 1rem; }
+
+.flash {
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.flash-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.flash-error   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.flash-info    { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+
+/* ── Forms ──────────────────────────────────────────────────── */
+.add-form, .filter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.form-row label {
+  width: 110px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  color: var(--text);
+}
+
+.form-row input,
+.form-row select {
+  flex: 1;
+  min-width: 160px;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: #f8faff;
+  transition: border-color 0.15s;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: #fff;
+}
+
+/* ── Category Quick-pick Chips ──────────────────────────────── */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-left: 118px;
+}
+
+.chip {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1.5px solid var(--primary);
+  background: #eef2ff;
+  color: var(--primary);
+  transition: background 0.12s, color 0.12s;
+}
+.chip:hover { background: var(--primary); color: #fff; }
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1.2rem;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: background 0.15s, transform 0.08s;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-primary   { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-h); }
+
+.btn-secondary { background: #e0e7ff; color: var(--primary); }
+.btn-secondary:hover { background: #c7d2fe; }
+
+.btn-ghost { background: transparent; color: var(--muted); border: 1.5px solid var(--border); }
+.btn-ghost:hover { background: var(--border); }
+
+.btn-danger { background: var(--danger); color: #fff; padding: 0.3rem 0.8rem; font-size: 0.82rem; }
+.btn-danger:hover { background: var(--danger-h); }
+
+.filter-actions { display: flex; gap: 0.6rem; padding-left: 118px; }
+
+/* ── Monthly Total Banner ───────────────────────────────────── */
+.total-banner {
+  background: linear-gradient(135deg, #4f6ef7 0%, #a78bfa 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.4rem;
+  font-size: 1rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  box-shadow: 0 4px 14px rgba(79, 110, 247, 0.3);
+}
+
+.total-amount {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* ── Count Badge ────────────────────────────────────────────── */
+.count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.4rem;
+}
+
+/* ── Expense Table ──────────────────────────────────────────── */
+.table-wrapper { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th {
+  background: #f0f4ff;
+  color: var(--primary);
+  font-weight: 700;
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 2px solid var(--border);
+}
+
+td {
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+tr:nth-child(even) td { background: #f8faff; }
+tr:hover td { background: #eef2ff; }
+
+.amount-cell {
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.note-cell { color: var(--muted); font-size: 0.88rem; }
+
+.cat-tag {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #e0e7ff;
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.empty-msg {
+  color: var(--muted);
+  font-style: italic;
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+/* ── Category Totals Bars ───────────────────────────────────── */
+.cat-totals { display: flex; flex-direction: column; gap: 0.65rem; }
+
+.cat-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 80px 50px;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cat-name { font-weight: 600; font-size: 0.9rem; }
+
+.bar-wrap {
+  background: #e0e7ff;
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent1) 100%);
+  border-radius: 999px;
+  min-width: 2px;
+  transition: width 0.4s ease;
+}
+
+.cat-amount { font-weight: 700; color: var(--primary); font-size: 0.88rem; text-align: right; }
+.cat-pct    { color: var(--muted); font-size: 0.8rem; }
+
+.muted { color: var(--muted); }
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .form-row label { width: 100%; }
+  .chip-row, .filter-actions { padding-left: 0; }
+  .cat-row { grid-template-columns: 100px 1fr 70px; }
+  .cat-pct { display: none; }
+}
